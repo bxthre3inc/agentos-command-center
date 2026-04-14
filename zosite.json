@@ -1,0 +1,15 @@
+{
+  "name": "agentos-command-center",
+  "local_port": 58905,
+  "entrypoint": "bun run dev",
+  "publish": {
+    "label": "agentos-command-center",
+    "type": "http",
+    "entrypoint": "bun run prod",
+    "published_port": 57732,
+    "env": {
+      "NODE_ENV": "production",
+      "ZO_CLIENT_IDENTITY_TOKEN": "none"
+    }
+  }
+}
