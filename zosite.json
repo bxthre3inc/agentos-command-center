@@ -5,7 +5,7 @@
   "publish": {
     "label": "agentos-command-center",
     "type": "http",
-    "entrypoint": "bun run prod",
+    "entrypoint": "bun run build && bun run preview --port 57732",
     "published_port": 57732,
     "env": {
       "NODE_ENV": "production",

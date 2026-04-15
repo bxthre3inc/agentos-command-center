@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
-import { OverviewTab } from "./components/OverviewTab";
-import { WorkforceTab } from "./components/WorkforceTab";
-import { ChairmanTab } from "./components/ChairmanTab";
-import { Irrig8Tab } from "./components/Irrig8Tab";
-import { VenturesTab } from "./components/VenturesTab";
-import { GrantsTab } from "./components/GrantsTab";
-import { IntegrationsTab } from "./components/IntegrationsTab";
-import { ActionsTab } from "./components/ActionsTab";
+import Overview from "./components/OverviewTab";
+import Workforce from "./components/WorkforceTab";
+import Chairman from "./components/ChairmanTab";
+import Irrig8 from "./components/Irrig8Tab";
+import Ventures from "./components/VenturesTab";
+import Grants from "./components/GrantsTab";
+import Integrations from "./components/IntegrationsTab";
+import Actions from "./components/ActionsTab";
 
 const tabs = [
   { id: "overview", label: "Overview" },
@@ -53,14 +53,14 @@ export default function App() {
 
       {/* Tab content */}
       <div className="max-h-[calc(100vh-52px)] overflow-y-auto">
-        {activeTab === "overview" && <OverviewTab />}
-        {activeTab === "workforce" && <WorkforceTab />}
-        {activeTab === "chairman" && <ChairmanTab />}
-        {activeTab === "irrig8" && <Irrig8Tab />}
-        {activeTab === "ventures" && <VenturesTab />}
-        {activeTab === "grants" && <GrantsTab />}
-        {activeTab === "integrations" && <IntegrationsTab />}
-        {activeTab === "actions" && <ActionsTab />}
+        {activeTab === "overview" && <Overview />}
+        {activeTab === "workforce" && <Workforce />}
+        {activeTab === "chairman" && <Chairman />}
+        {activeTab === "irrig8" && <Irrig8 />}
+        {activeTab === "ventures" && <Ventures />}
+        {activeTab === "grants" && <Grants />}
+        {activeTab === "integrations" && <Integrations />}
+        {activeTab === "actions" && <Actions />}
       </div>
     </div>
   );

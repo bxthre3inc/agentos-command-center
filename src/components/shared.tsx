@@ -1,32 +1,44 @@
-// Shared UI components for AgentOS Command Center
-
-export function StatusDot({ ok, warn }: { ok?: boolean; warn?: boolean }) {
-  if (ok) return <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 mr-2" />;
-  if (warn) return <span className="inline-block w-2 h-2 rounded-full bg-amber-500 mr-2" />;
-  return <span className="inline-block w-2 h-2 rounded-full bg-red-500 mr-2" />;
-}
-
-export function TierBadge({ tier }: { tier: string }) {
-  const cls = tier === "T0" ? "bg-emerald-900 text-emerald-300"
-    : tier === "T1" ? "bg-amber-900 text-amber-300"
-    : "bg-red-900 text-red-300";
-  return <span className={`text-xs px-1.5 py-0.5 rounded font-mono ${cls}`}>{tier}</span>;
-}
-
-export function StatCard({ label, value, color }: { label: string; value: string | number; color: string }) {
-  return (
-    <div className="bg-zinc-950 border border-zinc-800 rounded px-4 py-3">
-      <div className="text-2xl font-bold font-mono" style={{ color }}>{value}</div>
-      <div className="text-xs text-zinc-500 uppercase tracking-wider mt-0.5">{label}</div>
-    </div>
-  );
-}
+import { useState, useEffect } from "react";
+import { fetchDashboard } from "../lib/api";
 
 export function SectionHeader({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
-    <div className="px-6 pt-6 pb-4 border-b border-zinc-800">
-      {subtitle && <div className="text-xs text-emerald-500 uppercase tracking-widest">{subtitle}</div>}
-      <div className="text-2xl font-bold text-white mt-0.5">{title}</div>
+    <div className="mb-4">
+      <h2 className="text-lg font-semibold text-white">{title}</h2>
+      {subtitle && <p className="text-sm text-gray-400">{subtitle}</p>}
     </div>
   );
+}
+
+export function StatusDot({ status }: { status: string }) {
+  const color = status === "APPROVED" || status === "active" || status === "ok" || status === "idle"
+    ? "bg-green-500"
+    : status === "PENDING" || status === "pending" || status === "warning"
+    ? "bg-yellow-500"
+    : "bg-gray-500";
+  return <span className={`inline-block w-2 h-2 rounded-full ${color}`} />;
+}
+
+export function TierBadge({ tier }: { tier: string }) {
+  const cls = tier === "T0"
+    ? "bg-green-900 text-green-300 border-green-700"
+    : tier === "T1"
+    ? "bg-yellow-900 text-yellow-300 border-yellow-700"
+    : "bg-red-900 text-red-300 border-red-700";
+  return <span className={`px-2 py-0.5 text-xs rounded border font-mono ${cls}`}>{tier}</span>;
+}
+
+export function useGatewayData() {
+  const [data, setData] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetchDashboard()
+      .then(setData)
+      .catch((e: any) => setError(e.message))
+      .finally(() => setLoading(false));
+  }, []);
+
+  return { data, loading, error };
 }
