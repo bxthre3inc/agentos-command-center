@@ -18,5 +18,12 @@ export default defineConfig({
   build: {
     outDir: "dist",
     emptyOutDir: true,
+    manifest: true,
+    rollupOptions: {
+      input: "./index.html",
+    },
+  },
+  define: {
+    "import.meta.env.VITE_APP_TITLE": JSON.stringify("AgentOS Command Center"),
   },
 });
