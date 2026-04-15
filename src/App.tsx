@@ -7,6 +7,7 @@ import Ventures from "./components/VenturesTab";
 import Grants from "./components/GrantsTab";
 import Integrations from "./components/IntegrationsTab";
 import Actions from "./components/ActionsTab";
+import { TrainingTab } from "./components/TrainingTab";
 
 const tabs = [
   { id: "overview", label: "Overview" },
@@ -17,6 +18,7 @@ const tabs = [
   { id: "grants", label: "Grants" },
   { id: "integrations", label: "Integrations" },
   { id: "actions", label: "Quick Actions" },
+  { id: "training", label: "Training" },
 ];
 
 export default function App() {
@@ -61,6 +63,7 @@ export default function App() {
         {activeTab === "grants" && <Grants />}
         {activeTab === "integrations" && <Integrations />}
         {activeTab === "actions" && <Actions />}
+        {activeTab === "training" && <TrainingTab />}
       </div>
     </div>
   );
